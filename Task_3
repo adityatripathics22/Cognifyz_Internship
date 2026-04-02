@@ -1,0 +1,51 @@
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+struct Task {
+    string name;
+};
+
+int main() {
+    vector<Task> tasks;
+    int choice;
+
+    do {
+        cout << "\n1. Add Task\n2. View Tasks\n3. Update Task\n4. Delete Task\n5. Exit\n";
+        cin >> choice;
+
+        if (choice == 1) {
+            Task t;
+            cout << "Enter task: ";
+            cin.ignore();
+            getline(cin, t.name);
+            tasks.push_back(t);
+        }
+        else if (choice == 2) {
+            for (int i = 0; i < tasks.size(); i++) {
+                cout << i << ": " << tasks[i].name << endl;
+            }
+        }
+        else if (choice == 3) {
+            int index;
+            cout << "Enter index to update: ";
+            cin >> index;
+            cin.ignore();
+            cout << "Enter new task: ";
+            getline(cin, tasks[index].name);
+        }
+        else if (choice == 4) {
+            int index;
+            cout << "Enter index to delete: ";
+            cin >> index;
+            tasks.erase(tasks.begin() + index);
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
+
+
+//TASK 3: CRUD Console App (Task Manager)
